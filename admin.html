@@ -1,0 +1,27 @@
+
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSPD • Quản lý nhân sự</title><link rel="stylesheet" href="style.css"></head>
+<body onload="requireAuth('admin'); renderUsers();">
+<div class="container">
+  <div class="nav">
+    <div class="header"><img src="assets/lspd_badge.svg" alt="LSPD"><div><div class="title">LSPD • Quản lý nhân sự</div><div class="small">Xin chào, <b id="userName"></b> — <span class="pill" id="userRole"></span></div></div></div>
+    <div class="right"><a class="btn secondary" href="home.html">Trang chấm công</a><button class="btn danger" onclick="logout()">Đăng xuất</button></div>
+  </div>
+  <div class="card">
+    <div class="toolbar"><button class="btn" onclick="addUser()">+ Thêm nhân sự</button><button class="btn secondary" onclick="exportUsers()">Xuất CSV</button></div>
+    <table class="table"><thead><tr><th>Họ tên</th><th>Tài khoản</th><th>Quân hàm</th><th>Chức vụ</th><th>Quyền</th><th></th></tr></thead><tbody id="userBody"></tbody></table>
+  </div>
+  <div id="userForm" class="card" style="display:none;margin-top:16px">
+    <div class="title" id="formTitle">Thêm nhân sự</div>
+    <div style="display:grid;gap:12px;margin-top:12px">
+      <input id="fid" type="hidden">
+      <input id="ffullname" class="input" placeholder="Họ tên">
+      <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr"><input id="fusername" class="input" placeholder="Tên đăng nhập"><input id="fpassword" class="input" placeholder="Mật khẩu"></div>
+      <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr"><input id="frank" class="input" placeholder="Quân hàm (ví dụ: Trung Úy)"><input id="fposition" class="input" placeholder="Chức vụ (ví dụ: Tuần tra)"></div>
+      <div><label>Quyền: </label><select id="frole"><option value="officer">Officer</option><option value="admin">Admin</option></select></div>
+      <div class="right"><button class="btn" onclick="saveUser()">Lưu</button><button class="btn secondary" onclick="closeForm()">Đóng</button></div>
+    </div>
+  </div>
+  <footer>© LSPD Portal</footer>
+</div>
+<div id="toast" class="toast"></div><script src="script.js"></script></body></html>

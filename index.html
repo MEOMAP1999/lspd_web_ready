@@ -1,0 +1,13 @@
+
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSPD • Đăng nhập</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="center"><div class="card login-card">
+    <div class="logo"><img src="assets/lspd_badge.svg" alt="LSPD"><h1>LSPD PORTAL</h1></div>
+    <p class="small">Los Santos Police Department • Internal Portal</p>
+    <form onsubmit="login(event)"><div style="display:grid;gap:12px;margin:16px 0">
+      <input id="username" class="input" placeholder="Tên đăng nhập" autocomplete="username">
+      <input id="password" type="password" class="input" placeholder="Mật khẩu" autocomplete="current-password">
+      <button class="btn">Đăng nhập</button></div></form>
+  </div></div>
+  <div id="toast" class="toast"></div><script src="script.js"></script>
+</body></html>

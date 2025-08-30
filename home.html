@@ -1,0 +1,19 @@
+
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSPD • Chấm công</title><link rel="stylesheet" href="style.css"></head>
+<body onload="const s=requireAuth('home'); if(s){ renderHistory(s.username) }">
+<div class="container">
+  <div class="nav">
+    <div class="header"><img src="assets/lspd_badge.svg" alt="LSPD"><div><div class="title">LSPD • Chấm công</div><div class="small">Xin chào, <b id="userName"></b> — <span class="pill" id="userRole"></span></div></div></div>
+    <div class="right"><a class="btn secondary" href="admin.html">Quản lý</a><button class="btn danger" onclick="logout()">Đăng xuất</button></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="toolbar"><button class="btn success" onclick="onDuty()">On Duty</button><button class="btn danger" onclick="offDuty()">Off Duty</button></div>
+      <table class="table"><thead><tr><th>Vào ca</th><th>Ra ca</th><th>Trạng thái</th></tr></thead><tbody id="attBody"></tbody></table>
+    </div>
+    <div class="card"><div class="badge">LSPD</div><p class="small">Hãy chấm công đúng giờ. Dữ liệu lưu cục bộ trên trình duyệt.</p></div>
+  </div>
+  <footer>© LSPD Portal</footer>
+</div>
+<div id="toast" class="toast"></div><script src="script.js"></script></body></html>
